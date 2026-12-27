@@ -834,19 +834,34 @@
                 background-attachment: fixed, fixed;
             }
             .navbar:not(.scrolled) .nav-menu a { text-shadow: 0 1px 5px rgba(70, 20, 2, 0.8); }
+            /* 钉死整屏封面：100svh/100dvh 铺满可视区，不露出下方服务区 */
             .hero {
-                height: 0; min-height: 0;
-                padding: 177.7778% 0 0 0;    /* 1920 / 1080，严格竖版海报比例，完整不裁切 */
+                height: 100vh;
+                height: 100svh;
+                height: 100dvh;
+                min-height: 0; padding: 0;
                 display: block; position: relative; overflow: hidden;
                 background-color: #de611b;
                 background-image: url('跃马繁花海报_竖版.jpg');
-                background-size: 100% auto;
+                background-size: cover;
                 background-position: center top;
                 background-attachment: scroll;
                 background-repeat: no-repeat;
             }
-            .hero-content { position: relative; bottom: auto; }
-            .hero-buttons .btn { padding: 0.75rem 0.5rem; font-size: 0.8rem; }
+            .hero-content {
+                position: absolute; z-index: 3; left: 0; right: 0; bottom: 16px;
+                width: auto; max-width: none; background: none; flex-direction: row;
+                padding: 0; display: flex; justify-content: center; pointer-events: none;
+            }
+            .hero-buttons {
+                opacity: 1; animation: none; pointer-events: auto;
+                flex-direction: row; gap: 0.6rem;
+                padding: 0.38rem 0.5rem; max-width: 92%;
+                background: rgba(74, 24, 4, 0.52);
+                border: 1px solid rgba(252, 232, 178, 0.45);
+                border-radius: 3px; backdrop-filter: blur(6px);
+            }
+            .hero-buttons .btn { width: auto; padding: 0.5rem 1rem; font-size: 0.75rem; letter-spacing: 1px; }
         }
 </style>
 </head>
@@ -1246,6 +1261,11 @@
     </div>
 
     <script>
+        // 手机端每次打开强制从封面开始，避免浏览器恢复上次滚动位置
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.addEventListener('DOMContentLoaded', () => window.scrollTo(0, 0));
+        window.addEventListener('load', () => window.scrollTo(0, 0));
+
         const navbar = document.getElementById('navbar');
         const navLinks = document.querySelectorAll('.nav-menu a:not(.nav-cta)');
         const sections = document.querySelectorAll('section[id]');
