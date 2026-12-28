@@ -912,12 +912,12 @@
         }
         .section-title .accent, .hero-highlight, .service-price .amount, .service-price .price-plus,
         .tier-label, .bottom-banner .bb-num, .case-box-title, .contact-wechat-card .ci-value,
-        .stat-item .stat-num, .manifesto-title em, .hero-bar-title em {
+        .stat-item .stat-num, .hero-bar-title em {
             background: none; -webkit-text-fill-color: #fff8ec; filter: none;
             color: #fff8ec;
             text-shadow: 0 1px 2px rgba(60, 18, 3, 0.36), 0 4px 14px rgba(60, 18, 3, 0.24);
         }
-        .section-title .accent, .tier-label, .manifesto-title em, .hero-bar-title em,
+        .section-title .accent, .tier-label, .hero-bar-title em,
         .case-box-title, .bottom-banner .bb-num { -webkit-text-fill-color: var(--gold-light); color: var(--gold-light); }
         .service-price .amount { font-size: 1.5rem; font-weight: 500; letter-spacing: 1px; }
         .service-price .price-plus { font-size: 1.1rem; font-weight: 400; color: var(--gold-light); }
@@ -925,7 +925,7 @@
         .section-desc, .story-text p, .story-text p strong, .service-card p, .service-condition,
         .service-price .unit, .price-original, .case-desc, .tier-desc, .bottom-banner .bb-label,
         .contact-extra-row, .footer-copy, .footer-social a, .case-box-subtitle, .stat-item .stat-label,
-        .contact-extra-item, .service-tag, .manifesto-sub {
+        .contact-extra-item, .service-tag {
             color: #fff3e2; font-weight: 400;
             text-shadow: 0 1px 2px rgba(60, 18, 3, 0.36);
         }
@@ -1056,32 +1056,6 @@
             .hero-buttons .btn { padding: 0.65rem 1.8rem; font-size: 0.8rem; }
         }
 
-        /* ===== 品牌宣言：大留白 · 细衬线 · 下划线词条 ===== */
-        .manifesto {
-            padding: 7.5rem 4rem 7rem; text-align: center; position: relative; overflow: hidden;
-            background: linear-gradient(180deg, rgba(150, 50, 12, 0.97) 0%, rgba(126, 40, 8, 0.98) 100%);
-            border-bottom: 1px solid var(--hairline);
-        }
-        .manifesto-eyebrow {
-            display: block; font-family: var(--serif-alt); font-size: 0.82rem; font-weight: 400;
-            letter-spacing: 8px; color: var(--gold); text-shadow: none; margin-bottom: 1.6rem;
-        }
-        .manifesto-title {
-            font-family: var(--serif); font-size: clamp(2.3rem, 4.8vw, 4.2rem);
-            font-weight: 500; line-height: 1.3; letter-spacing: 8px;
-            color: var(--cream-hi);
-            text-shadow: 0 1px 2px rgba(60, 18, 3, 0.30), 0 6px 20px rgba(60, 18, 3, 0.22);
-        }
-        .manifesto-title em { font-style: normal; color: var(--gold-light); }
-        .manifesto-sub { font-size: 0.95rem; font-weight: 300; letter-spacing: 3px; margin-top: 1.8rem; }
-        .manifesto-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 3rem; }
-        .manifesto-tags span {
-            padding: 0 0 0.35rem; border: none; border-bottom: 1px solid rgba(232, 207, 160, 0.42);
-            border-radius: 0; background: none; color: var(--cream-soft);
-            font-size: 0.78rem; font-weight: 400; letter-spacing: 3px;
-            text-shadow: 0 1px 2px rgba(60, 18, 3, 0.30); box-shadow: none;
-        }
-
         /* 手机端：保持竖版海报钉死首屏，字体同样克制 */
         @media (max-width: 600px) {
             .hero-bar-copy { display: none !important; }
@@ -1098,13 +1072,6 @@
             .service-card h3 { font-size: 1.02rem; letter-spacing: 1px; }
             .service-icon { font-size: 0.88rem; margin-right: 0.45rem; padding-right: 0.45rem; }
             .service-price .amount { font-size: 1.36rem; }
-            .manifesto { padding: 4rem 1.2rem 3.6rem; }
-            .manifesto-eyebrow { font-size: 0.68rem; letter-spacing: 4px; }
-            .manifesto-title { font-size: 1.75rem; letter-spacing: 4px; }
-            .manifesto-title em { display: block; margin-top: 0.4rem; }
-            .manifesto-sub { font-size: 0.82rem; letter-spacing: 1px; }
-            .manifesto-tags { gap: 0.7rem 1.1rem; margin-top: 2rem; }
-            .manifesto-tags span { font-size: 0.7rem; letter-spacing: 1px; }
             .section-label { font-size: 0.78rem; letter-spacing: 3px; }
             .section-label::before, .section-label::after { width: 16px; }
             .bottom-banner .bb-num { font-size: 2.1rem; }
@@ -1153,22 +1120,6 @@
             <div class="hero-image-overlay"></div>
         </div>
         <div class="hero-scroll">SCROLL</div>
-    </section>
-
-    <!-- 品牌宣言：第一眼记忆点 -->
-    <section class="manifesto">
-        <span class="manifesto-eyebrow">THE HIGH-VALUE MANIFESTO</span>
-        <h2 class="manifesto-title">不卖低价课 · <em>只做超高价</em></h2>
-        <p class="manifesto-sub">用最简单的方法，把你的产品卖到应有的价格</p>
-        <div class="manifesto-tags">
-            <span>文案营销</span>
-            <span>小红书引流</span>
-            <span>AI 实战落地</span>
-            <span>私聊成交</span>
-            <span>业绩增长</span>
-            <span>产品定位</span>
-            <span>IP 打造</span>
-        </div>
     </section>
 
     <section class="services" id="services">
