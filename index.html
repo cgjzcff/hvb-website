@@ -11,17 +11,32 @@
         :root {
             --bg-primary: #c75318;
             --bg-secondary: #d75b1a;
-            --bg-card: rgba(58, 22, 7, 0.76);
-            --bg-card-premium: rgba(42, 14, 4, 0.86);
-            --gold: #fce8b2;
-            --gold-light: #fff6dc;
-            --gold-dark: #e2b666;
-            --text-primary: #fff7ec;
-            --text-secondary: #f7e2c8;
-            --text-muted: #e6c49f;
-            --border: rgba(255, 236, 196, 0.30);
-            --border-hover: rgba(255, 236, 196, 0.65);
-            --border-premium: rgba(252, 232, 178, 0.52);
+            --bg-card: rgba(46, 15, 4, 0.88);
+            --bg-card-premium: rgba(30, 9, 2, 0.94);
+            --cream: #fff8e7;
+            --cream-hi: #fffdf5;
+            --cream-soft: #ffeed4;
+            --gold: #ffe6ad;
+            --gold-light: #fff7de;
+            --gold-dark: #e6b96c;
+            --text-primary: #fffaf0;
+            --text-secondary: #ffeed4;
+            --text-muted: #f2d5b3;
+            --border: rgba(255, 240, 205, 0.36);
+            --border-hover: rgba(255, 244, 214, 0.78);
+            --border-premium: rgba(255, 232, 178, 0.58);
+            --cream-3d:
+                0 1px 0 rgba(255, 253, 245, 0.75),
+                0 2px 0 #f6dba9,
+                0 4px 0 #d8934e,
+                0 6px 0 #a34b18,
+                0 8px 0 #78300c,
+                0 14px 24px rgba(58, 14, 2, 0.65),
+                0 0 30px rgba(255, 240, 200, 0.24);
+            --cream-soft-3d:
+                0 1px 0 rgba(255, 253, 245, 0.32),
+                0 2px 4px rgba(66, 18, 3, 0.82),
+                0 5px 14px rgba(58, 14, 2, 0.48);
             --serif: 'Playfair Display', 'Noto Serif SC', serif;
             --serif-alt: 'Cormorant Garamond', 'Noto Serif SC', serif;
             --sans: 'Noto Sans SC', sans-serif;
@@ -36,7 +51,7 @@
             background: var(--bg-primary);
             color: var(--text-primary);
             font-family: var(--sans);
-            font-weight: 300;
+            font-weight: 400;
             line-height: 1.8;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -828,7 +843,7 @@
             body {
                 background-image:
                     linear-gradient(155deg, rgba(224, 106, 38, 0.80) 0%, rgba(199, 83, 24, 0.88) 100%),
-                    url('跃马繁花海报_竖版.jpg?v=20261228b');
+                    url('跃马繁花海报_竖版.jpg?v=20261228c');
                 background-size: cover, cover;
                 background-position: center center, center top;
                 background-attachment: fixed, fixed;
@@ -842,7 +857,7 @@
                 min-height: 0; padding: 0;
                 display: block; position: relative; overflow: hidden;
                 background-color: #de611b;
-                background-image: url('跃马繁花海报_竖版.jpg?v=20261228b');
+                background-image: url('跃马繁花海报_竖版.jpg?v=20261228c');
                 background-size: cover;
                 background-position: center top;
                 background-attachment: scroll;
@@ -862,6 +877,291 @@
                 border-radius: 3px; backdrop-filter: blur(6px);
             }
             .hero-buttons .btn { width: auto; padding: 0.5rem 1rem; font-size: 0.75rem; letter-spacing: 1px; }
+        }
+
+        /* ========================================
+           V4 · 爱马仕橙 × 奶油白立体字系统（全站视觉重写）
+           ======================================== */
+        .navbar.scrolled {
+            background: linear-gradient(180deg, rgba(74, 22, 4, 0.95), rgba(46, 12, 2, 0.95));
+            border-bottom-color: rgba(255, 236, 196, 0.42);
+            box-shadow: 0 10px 32px rgba(48, 12, 2, 0.38);
+        }
+        .navbar:not(.scrolled) .nav-menu a { color: var(--cream); text-shadow: var(--cream-soft-3d); }
+        .nav-logo, .footer-logo {
+            color: var(--cream); background: none; -webkit-text-fill-color: var(--cream);
+            font-weight: 900; letter-spacing: 2px; text-shadow: var(--cream-3d);
+        }
+        .nav-menu a { color: var(--cream-soft); font-weight: 700; text-shadow: var(--cream-soft-3d); }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--cream-hi);
+            text-shadow: 0 1px 0 #fffdf5, 0 3px 0 #d8934e, 0 5px 0 #78300c, 0 9px 16px rgba(58, 14, 2, 0.72);
+        }
+        .nav-logo .dot, .footer-logo .dot { box-shadow: 0 0 10px rgba(255, 230, 173, 0.8); }
+
+        /* 板块层级与对比：奶油白立体标题 + 厚暗橙投影 */
+        .section-label {
+            color: var(--cream); font-weight: 700; letter-spacing: 5px;
+            text-shadow: var(--cream-soft-3d);
+        }
+        .section-label::before { content: '\2726'; margin-right: 0.6rem; color: var(--gold); }
+        .section-label::after {
+            content: ''; display: inline-block; width: 64px; height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            vertical-align: middle; margin-left: 0.9rem;
+        }
+        .section-title, .story-content .section-title {
+            color: var(--cream-hi); background: none; -webkit-text-fill-color: var(--cream-hi);
+            font-weight: 900; letter-spacing: 2px; text-shadow: var(--cream-3d);
+        }
+        .section-title .accent, .hero-highlight, .service-price .amount, .service-price .price-plus,
+        .tier-label, .bottom-banner .bb-num, .case-box-title, .contact-wechat-card .ci-value,
+        .stat-item .stat-num {
+            background: linear-gradient(180deg, #fffdf5 0%, #ffe6ad 45%, #d9a252 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 0 rgba(255, 253, 245, 0.45))
+                    drop-shadow(0 3px 0 #b56726)
+                    drop-shadow(0 5px 0 #78300c)
+                    drop-shadow(0 10px 14px rgba(58, 14, 2, 0.65));
+        }
+        .section-desc, .story-text p, .story-text p strong, .service-card p, .service-condition,
+        .service-price .unit, .price-original, .case-desc, .tier-desc, .bottom-banner .bb-label,
+        .contact-extra-row, .footer-copy, .footer-social a, .case-box-subtitle, .stat-item .stat-label,
+        .contact-extra-item, .service-tag {
+            color: var(--cream-soft);
+            text-shadow: var(--cream-soft-3d);
+        }
+        .story-text p strong, .case-desc .hl { color: var(--cream-hi); font-weight: 700; }
+        .service-condition .ci, .service-price .currency { color: var(--gold); text-shadow: var(--cream-soft-3d); }
+        .service-price .amount { font-size: 1.62rem; letter-spacing: 1px; }
+        .service-card h3 {
+            color: var(--cream-hi); font-weight: 900; font-size: 1.24rem; letter-spacing: 1px;
+            text-shadow: 0 1px 0 rgba(255, 253, 245, 0.6), 0 3px 0 #c47835, 0 5px 0 #78300c,
+                         0 9px 16px rgba(58, 14, 2, 0.72);
+        }
+        .contact-wechat-card .ci-label {
+            color: var(--cream-hi); font-weight: 900;
+            text-shadow: 0 1px 0 #fffdf5, 0 3px 0 #c47835, 0 5px 0 #78300c, 0 9px 14px rgba(58, 14, 2, 0.65);
+        }
+        .contact-extra-row { font-weight: 700; letter-spacing: 0.5px; }
+
+        /* 卡片质感：加深棕底 + 奶油金高光边，让立体字跳出来 */
+        .services, .contact, .story-section {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 214, 140, 0.14) 0%, transparent 58%),
+                linear-gradient(180deg, rgba(218, 93, 27, 0.93) 0%, rgba(186, 68, 16, 0.95) 100%);
+            background-attachment: scroll;
+            border-top: 1px solid rgba(255, 236, 196, 0.30);
+            border-bottom: 1px solid rgba(255, 236, 196, 0.30);
+        }
+        footer {
+            background: linear-gradient(180deg, rgba(70, 20, 4, 0.95), rgba(44, 12, 2, 0.98));
+            border-top: 1px solid rgba(255, 236, 196, 0.34);
+        }
+        .service-card, .case-box, .contact-wechat-card {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(255, 224, 168, 0.11) 0%, transparent 55%),
+                linear-gradient(160deg, rgba(48, 16, 4, 0.92) 0%, rgba(26, 8, 2, 0.96) 100%);
+            border: 1px solid rgba(255, 236, 196, 0.34);
+            border-radius: 4px;
+            box-shadow: 0 14px 34px rgba(48, 12, 2, 0.34), inset 0 1px 0 rgba(255, 248, 225, 0.20);
+            backdrop-filter: blur(8px);
+        }
+        .service-card::before { transform: scaleX(1); opacity: 0.52; }
+        .service-card:hover, .contact-wechat-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(255, 244, 214, 0.85);
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(255, 224, 168, 0.16) 0%, transparent 58%),
+                linear-gradient(160deg, rgba(60, 20, 5, 0.95) 0%, rgba(32, 10, 3, 0.97) 100%);
+            box-shadow: 0 22px 48px rgba(44, 10, 2, 0.48), 0 0 28px rgba(255, 214, 140, 0.18),
+                        inset 0 1px 0 rgba(255, 248, 225, 0.30);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card.premium {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(255, 224, 168, 0.14) 0%, transparent 55%),
+                linear-gradient(160deg, rgba(36, 11, 3, 0.95) 0%, rgba(18, 5, 1, 0.97) 100%);
+            border-color: rgba(255, 232, 178, 0.60);
+        }
+        .service-card.premium::before { opacity: 0.92; }
+        .service-card.delisted { opacity: 0.48; filter: grayscale(0.9); pointer-events: none; }
+        .service-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 46px; height: 46px; margin-bottom: 1.1rem; margin-right: 0.55rem; vertical-align: middle;
+            border: 1px solid rgba(255, 232, 178, 0.62); border-radius: 3px;
+            background: linear-gradient(145deg, rgba(255, 230, 173, 0.18), rgba(120, 48, 12, 0.30));
+            box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.28), 0 6px 16px rgba(48, 12, 2, 0.38);
+            color: var(--cream-hi); -webkit-text-fill-color: var(--cream-hi);
+            background-clip: border-box; -webkit-background-clip: border-box;
+            filter: none; font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;
+            text-shadow: 0 1px 0 #fffdf5, 0 3px 0 #c47835, 0 5px 0 #78300c, 0 8px 12px rgba(58, 14, 2, 0.7);
+        }
+        .tier-line { background: linear-gradient(90deg, rgba(255, 236, 196, 0.62), transparent); }
+        .service-condition { border-bottom-color: rgba(255, 236, 196, 0.24); }
+        .service-tag, .case-track {
+            background: linear-gradient(180deg, rgba(255, 230, 173, 0.18), rgba(120, 48, 12, 0.28));
+            border: 1px solid rgba(255, 236, 196, 0.30);
+            color: var(--cream-hi); font-weight: 700;
+            text-shadow: var(--cream-soft-3d);
+        }
+        .service-tag.review { background: linear-gradient(180deg, rgba(255, 230, 173, 0.30), rgba(160, 66, 18, 0.38)); }
+
+        /* 立体按钮：奶油金厚度 + 深棕投影 */
+        .btn { font-weight: 900; letter-spacing: 2px; border-radius: 3px; }
+        .btn-primary {
+            background: linear-gradient(180deg, #fffdf5 0%, #ffe6ad 48%, #e6b96c 100%);
+            color: #4a1804; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+            box-shadow: 0 3px 0 #a34b18, 0 6px 0 #78300c, 0 14px 28px rgba(52, 12, 2, 0.48);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #ffffff 0%, #ffefc4 48%, #efc77e 100%);
+            color: #3a1203; transform: translateY(-2px);
+            box-shadow: 0 5px 0 #a34b18, 0 8px 0 #78300c, 0 18px 34px rgba(52, 12, 2, 0.55);
+        }
+        .btn-outline {
+            background: linear-gradient(180deg, rgba(72, 22, 5, 0.62), rgba(40, 12, 3, 0.78));
+            border: 1px solid rgba(255, 236, 196, 0.76);
+            color: var(--cream-hi);
+            text-shadow: 0 2px 0 #a34b18, 0 4px 10px rgba(58, 14, 2, 0.7);
+            box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.26), 0 6px 18px rgba(52, 12, 2, 0.35);
+        }
+        .btn-outline:hover {
+            border-color: #fff7de; color: #ffffff; background: rgba(96, 32, 8, 0.78);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 首页重写：完整跃马繁花海报 + 悬浮品牌带 + 微呼吸动效 ===== */
+        @keyframes heroBreath { from { transform: scale(1); } to { transform: scale(1.032); } }
+        @media (min-width: 601px) {
+            .hero {
+                height: 0; min-height: 0; padding: 0 0 0 0;
+                padding-top: 64.7222%;   /* 与桌面壁纸严格同比例，完整不裁切 */
+                display: block; position: relative; overflow: hidden;
+                background-color: #de611b;
+                background-image: url('跃马繁花海报.jpg');
+                background-size: 100% auto; background-position: center top;
+                background-repeat: no-repeat;
+            }
+            .hero::before {
+                content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+                background-image: url('跃马繁花海报.jpg');
+                background-size: 100% auto; background-position: center top;
+                background-repeat: no-repeat;
+                animation: heroBreath 26s ease-in-out infinite alternate;
+            }
+            .hero::after {
+                content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+                background: linear-gradient(180deg, rgba(92, 28, 5, 0.12) 0%, transparent 26%,
+                            transparent 66%, rgba(54, 14, 2, 0.48) 100%);
+            }
+            .hero-image, .hero-image img, .hero-image-overlay, .hero-scroll,
+            .hero-tagline, .hero-title, .hero-highlight, .hero-subtitle {
+                display: none;
+            }
+            .hero-content {
+                position: absolute; z-index: 4; left: 4%; right: 4%; bottom: 3.4%;
+                max-width: none; padding: 1.05rem 1.25rem 1.05rem 2rem;
+                display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+                background: linear-gradient(100deg, rgba(48, 14, 3, 0.78), rgba(26, 8, 2, 0.86));
+                border: 1px solid rgba(255, 236, 196, 0.50); border-radius: 4px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 18px 44px rgba(44, 10, 2, 0.44), inset 0 1px 0 rgba(255, 248, 225, 0.24);
+                pointer-events: none;
+            }
+            .hero-content > .hero-bar-copy { display: block; }
+            .hero-bar-kicker {
+                display: block; color: var(--cream); font-size: 0.78rem; font-weight: 700;
+                letter-spacing: 3px; text-shadow: var(--cream-soft-3d); margin-bottom: 0.35rem;
+            }
+            .hero-bar-title {
+                font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+                font-weight: 900; letter-spacing: 3px; line-height: 1.25;
+                color: var(--cream-hi);
+                text-shadow: 0 1px 0 #fffdf5, 0 3px 0 #c47835, 0 5px 0 #78300c,
+                             0 10px 18px rgba(44, 10, 2, 0.75);
+            }
+            .hero-bar-title em {
+                font-style: normal;
+                background: linear-gradient(180deg, #fffdf5 0%, #ffe6ad 45%, #d9a252 100%);
+                -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 3px 0 #b56726) drop-shadow(0 5px 0 #78300c)
+                        drop-shadow(0 10px 14px rgba(44, 10, 2, 0.7));
+            }
+            .hero-buttons {
+                opacity: 1; animation: none; pointer-events: auto;
+                flex-wrap: nowrap; gap: 0.9rem; padding: 0;
+                background: none; border: none; box-shadow: none; backdrop-filter: none;
+            }
+            .hero-buttons .btn { padding: 0.75rem 2rem; font-size: 0.88rem; }
+        }
+
+        /* ===== 首页品牌宣言区：第一眼记忆点 ===== */
+        .manifesto {
+            padding: 6.2rem 4rem 5.8rem; text-align: center; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 214, 140, 0.16) 0%, transparent 62%),
+                linear-gradient(180deg, rgba(166, 56, 13, 0.96) 0%, rgba(122, 37, 7, 0.97) 100%);
+            border-bottom: 1px solid rgba(255, 236, 196, 0.40);
+        }
+        .manifesto-eyebrow {
+            display: block; font-family: var(--serif-alt); font-size: 0.92rem; font-weight: 700;
+            letter-spacing: 6px; color: var(--cream); text-shadow: var(--cream-soft-3d);
+            margin-bottom: 1.35rem;
+        }
+        .manifesto-title {
+            font-family: var(--serif); font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+            font-weight: 900; line-height: 1.18; letter-spacing: 4px;
+            color: var(--cream-hi); text-shadow: var(--cream-3d);
+        }
+        .manifesto-title em {
+            font-style: normal;
+            background: linear-gradient(180deg, #fffdf5 0%, #ffe6ad 45%, #d9a252 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 0 rgba(255, 253, 245, 0.45))
+                    drop-shadow(0 3px 0 #b56726) drop-shadow(0 5px 0 #78300c)
+                    drop-shadow(0 11px 16px rgba(58, 14, 2, 0.68));
+        }
+        .manifesto-sub {
+            color: var(--cream-soft); font-size: 1.05rem; font-weight: 600;
+            letter-spacing: 2px; margin-top: 1.6rem; text-shadow: var(--cream-soft-3d);
+        }
+        .manifesto-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+        .manifesto-tags span {
+            padding: 0.5rem 1.25rem; border: 1px solid rgba(255, 236, 196, 0.46);
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(64, 20, 5, 0.68), rgba(38, 11, 3, 0.78));
+            color: var(--cream-hi); font-size: 0.82rem; font-weight: 700; letter-spacing: 2px;
+            text-shadow: var(--cream-soft-3d);
+            box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.20), 0 6px 16px rgba(58, 14, 2, 0.32);
+        }
+
+        /* 手机端 V4 适配：保持竖版海报钉死首屏，只增强按钮与宣言立体字 */
+        @media (max-width: 600px) {
+            .hero-bar-copy { display: none !important; }
+            .hero-content {
+                padding: 0; display: flex; justify-content: center;
+                background: none; border: none; box-shadow: none; backdrop-filter: none;
+            }
+            .hero-buttons { padding: 0.36rem 0.48rem; }
+            .hero-buttons .btn {
+                color: var(--cream-hi); font-weight: 900;
+                text-shadow: 0 1px 0 #fffdf5, 0 2px 0 #c47835, 0 4px 0 #78300c, 0 7px 12px rgba(44, 10, 2, 0.7);
+            }
+            .hero-buttons .btn-primary { color: #4a1804; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75); }
+            .section-title, .story-content .section-title { font-size: 1.85rem; letter-spacing: 1px; }
+            .service-card h3 { font-size: 1.06rem; }
+            .service-icon { width: 30px; height: 30px; font-size: 0.72rem; margin-bottom: 0.5rem; }
+            .service-price .amount { font-size: 1.42rem; }
+            .manifesto { padding: 3.8rem 1.2rem 3.4rem; }
+            .manifesto-eyebrow { font-size: 0.72rem; letter-spacing: 3px; }
+            .manifesto-title { font-size: 2rem; letter-spacing: 2px; }
+            .manifesto-title em { display: block; margin-top: 0.35rem; }
+            .manifesto-sub { font-size: 0.86rem; letter-spacing: 1px; }
+            .manifesto-tags { gap: 0.45rem; margin-top: 1.8rem; }
+            .manifesto-tags span { font-size: 0.7rem; padding: 0.36rem 0.75rem; letter-spacing: 1px; }
+            .section-label::after { width: 32px; }
+            .bottom-banner .bb-num { font-size: 2.3rem; }
         }
 </style>
 </head>
@@ -893,6 +1193,10 @@
                 超高价成交系统创始人 · 总裁夫妇<br>
                 带你用最简单的方法，实现价值最大化！
             </p>
+            <div class="hero-bar-copy">
+                <span class="hero-bar-kicker">超高价成交系统创始人 · 总裁夫妇</span>
+                <div class="hero-bar-title">用最简单的方法 · <em>实现价值最大化</em></div>
+            </div>
             <div class="hero-buttons">
                 <a href="#services" class="btn btn-primary">探索服务 →</a>
                 <a href="#story" class="btn btn-outline">了解品牌</a>
@@ -903,6 +1207,22 @@
             <div class="hero-image-overlay"></div>
         </div>
         <div class="hero-scroll">SCROLL</div>
+    </section>
+
+    <!-- 品牌宣言：第一眼记忆点 -->
+    <section class="manifesto">
+        <span class="manifesto-eyebrow">THE HIGH-VALUE MANIFESTO</span>
+        <h2 class="manifesto-title">不卖低价课 · <em>只做超高价</em></h2>
+        <p class="manifesto-sub">用最简单的方法，把你的产品卖到应有的价格</p>
+        <div class="manifesto-tags">
+            <span>文案营销</span>
+            <span>小红书引流</span>
+            <span>AI 实战落地</span>
+            <span>私聊成交</span>
+            <span>业绩增长</span>
+            <span>产品定位</span>
+            <span>IP 打造</span>
+        </div>
     </section>
 
     <section class="services" id="services">
@@ -1297,12 +1617,29 @@
             });
         });
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+        // 区块入场：IntersectionObserver + scroll 兜底，避免部分内置浏览器不触发导致内容空白
+        const revealEls = document.querySelectorAll('.reveal');
+        function revealInView() {
+            revealEls.forEach(el => {
+                if (el.classList.contains('visible')) return;
+                const r = el.getBoundingClientRect();
+                if (r.top < window.innerHeight * 0.95 && r.bottom > -20) { el.classList.add('visible'); }
             });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.reveal').forEach(el => { observer.observe(el); });
+        }
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+            revealEls.forEach(el => { observer.observe(el); });
+        }
+        window.addEventListener('scroll', revealInView, { passive: true });
+        window.addEventListener('load', revealInView);
+        revealInView();
 
         // ===== 背景音乐控制 =====
         const musicToggle = document.getElementById('musicToggle');
