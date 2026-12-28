@@ -1104,7 +1104,156 @@
             .section-label::before, .section-label::after { width: 16px; }
             .bottom-banner .bb-num { font-size: 2.1rem; }
         }
-</style>
+
+        /* ========================================
+           V8 · 橙白相间 + 跃马繁花装点（Hermès 轻盈贵气）
+           ======================================== */
+        :root {
+            --ink: #5a2208;
+            --ink-soft: #7e4422;
+            --ink-line: rgba(168, 74, 24, 0.16);
+            --orange-deep: #c75318;
+        }
+        .services, .contact, .story-section {
+            border-top: 1px solid rgba(255, 240, 212, 0.28);
+            border-bottom: 1px solid rgba(255, 240, 212, 0.28);
+        }
+        .services > *, .contact > *, .story-section > * { position: relative; z-index: 1; }
+
+        /* 服务区：浓郁爱马仕橙 + 花影 + 超大半透明 HVB 水印 */
+        .services {
+            background-color: #d45a1a;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 85% 55% at 12% 4%, rgba(255, 224, 168, 0.30) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 55% at 92% 100%, rgba(122, 32, 4, 0.22) 0%, transparent 66%),
+                linear-gradient(155deg, rgba(226, 98, 30, 0.98) 0%, rgba(202, 74, 18, 0.985) 100%);
+            background-size: 160px 160px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+        }
+        .services::before {
+            content: ''; position: absolute; z-index: 0; inset: auto;
+            top: -1%; right: -1%; width: min(24vw, 290px); height: 102%;
+            background: url('decor_flowers.webp') no-repeat right center / auto 100%;
+            transform: scaleX(-1); opacity: 0.50; pointer-events: none;
+        }
+        .services::after, .contact::after, .story-section::after {
+            content: 'HVB'; position: absolute; z-index: 0; inset: auto;
+            font-family: var(--serif-alt); font-weight: 300; line-height: 1;
+            font-size: clamp(11rem, 22vw, 25rem); letter-spacing: 0.08em;
+            pointer-events: none; user-select: none; white-space: nowrap;
+        }
+        .services::after { top: 0%; left: 50%; transform: translateX(-50%); color: rgba(255, 248, 236, 0.085); }
+
+        /* 奶油白圆角卡：橙白相间的主视觉，轻盈投影不厚重 */
+        .service-card, .case-box, .contact-wechat-card {
+            background: linear-gradient(160deg, #fffdf8 0%, #fff4e6 100%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(108, 32, 4, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            backdrop-filter: none;
+        }
+        .service-card:hover, .contact-wechat-card:hover {
+            background: linear-gradient(160deg, #ffffff 0%, #fff8ee 100%);
+            border-color: #ffffff;
+            box-shadow: 0 22px 52px rgba(108, 32, 4, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .service-card.premium {
+            background: linear-gradient(155deg, #fcebd0 0%, #f3d2a4 100%);
+            border-color: rgba(255, 248, 236, 0.78);
+            box-shadow: 0 16px 40px rgba(108, 32, 4, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .service-card.premium:hover {
+            background: linear-gradient(155deg, #fff1da 0%, #f6d9ae 100%);
+            border-color: #fff8ee;
+        }
+        .service-card.delisted { opacity: 0.42; filter: grayscale(0.9); pointer-events: none; }
+
+        .service-card h3, .case-box-title {
+            color: var(--ink); -webkit-text-fill-color: var(--ink); text-shadow: none;
+        }
+        .service-card p, .service-condition, .service-price .unit, .price-original,
+        .service-tag, .service-tag.review, .case-box-subtitle, .case-desc, .case-track {
+            color: var(--ink-soft); text-shadow: none;
+        }
+        .service-price .currency, .service-price .amount, .service-price .price-plus,
+        .service-icon, .service-condition .ci, .case-desc .hl {
+            color: var(--orange-deep); -webkit-text-fill-color: var(--orange-deep); text-shadow: none;
+        }
+        .service-icon { border-right-color: rgba(199, 83, 24, 0.28); }
+        .service-condition { border-bottom-color: var(--ink-line); }
+        .case-box-subtitle { border-bottom-color: var(--ink-line); }
+        .case-item { border-bottom-color: var(--ink-line); }
+        .case-item::before { background: var(--orange-deep); }
+        .case-item:hover::before { background: #e8873a; box-shadow: none; }
+        .case-track { background: rgba(199, 83, 24, 0.08); border-radius: 3px; }
+        .case-desc .hl { font-weight: 500; }
+
+        /* 品牌故事：奶油白底 + 跃马花影 + 橙色标题，橙白相间 */
+        .story-section {
+            background-color: #fff8ee;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 75% 65% at 85% 15%, rgba(232, 160, 90, 0.18) 0%, transparent 64%),
+                linear-gradient(160deg, #fffaf2 0%, #fbe9d5 100%);
+            background-size: 160px 160px, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat;
+            border-top-color: rgba(199, 83, 24, 0.16);
+            border-bottom-color: rgba(199, 83, 24, 0.16);
+        }
+        .story-section::before {
+            content: ''; position: absolute; z-index: 0; inset: auto;
+            left: -9%; bottom: -6%; width: min(32vw, 390px); height: 108%;
+            background: url('decor_horse.webp') no-repeat left bottom / auto 100%;
+            opacity: 0.34; pointer-events: none;
+        }
+        .story-section::after { top: -3%; right: -2%; color: rgba(199, 83, 24, 0.042); }
+        .story-section .section-label { color: var(--orange-deep); }
+        .story-section .section-label::before, .story-section .section-label::after { background: var(--orange-deep); }
+        .story-section .section-title { color: var(--ink); text-shadow: none; }
+        .story-section .section-title .accent { color: var(--orange-deep); -webkit-text-fill-color: var(--orange-deep); }
+        .story-text p { color: var(--ink-soft); text-shadow: none; }
+        .story-text p strong { color: #b9430f; }
+        .case-box {
+            background: linear-gradient(160deg, #fff6ea 0%, #f9e2c8 100%);
+            border: 1px solid rgba(199, 83, 24, 0.14);
+        }
+
+        /* 联系区：橙底 + 白卡二维码 + 花影 */
+        .contact::before {
+            content: ''; position: absolute; z-index: 0; inset: auto;
+            left: -1%; bottom: -2%; width: min(22vw, 270px); height: 104%;
+            background: url('decor_flowers.webp') no-repeat left bottom / auto 100%;
+            transform: scaleX(-1); opacity: 0.48; pointer-events: none;
+        }
+        .contact::after { top: -2%; right: -2%; color: rgba(255, 248, 236, 0.075); }
+        .contact .section-title .accent { color: var(--cream-hi); -webkit-text-fill-color: var(--cream-hi); }
+        .contact .section-desc, .contact .contact-extra-row, .contact .contact-extra-item {
+            color: #fff8ec; text-shadow: 0 1px 2px rgba(60, 18, 3, 0.30);
+        }
+        .contact-wechat-card .ci-label { color: var(--ink); text-shadow: none; }
+        .contact-wechat-card .ci-icon { color: var(--orange-deep); }
+
+        /* 数据横幅也改奶油白，形成橙白交替节奏 */
+        .bottom-banner {
+            background: linear-gradient(160deg, #fffaf2 0%, #f9e7d0 100%);
+            border-top: 1px solid rgba(199, 83, 24, 0.20);
+            border-bottom: 1px solid rgba(199, 83, 24, 0.20);
+        }
+        .bottom-banner::before { background: radial-gradient(ellipse at 50% 50%, rgba(232, 160, 90, 0.14) 0%, transparent 70%); }
+        .bottom-banner .bb-num { color: var(--orange-deep); -webkit-text-fill-color: var(--orange-deep); text-shadow: none; }
+        .bottom-banner .bb-label { color: var(--ink-soft); text-shadow: none; }
+        .bottom-banner .bb-divider { background: rgba(199, 83, 24, 0.20); }
+
+        /* 移动端：收敛装饰尺寸，保证阅读清晰 */
+        @media (max-width: 600px) {
+            .services::before { width: 130px; opacity: 0.34; }
+            .services::after, .contact::after, .story-section::after { font-size: 9rem; }
+            .story-section::before { width: 170px; opacity: 0.09; }
+            .contact::before { width: 120px; opacity: 0.32; }
+            .service-card, .case-box, .contact-wechat-card { border-radius: 10px; }
+        }
+    </style>
 </head>
 <body>
 
