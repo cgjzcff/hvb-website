@@ -932,35 +932,63 @@
         .story-text p strong, .case-desc .hl { color: var(--cream-hi); font-weight: 500; }
         .service-condition .ci, .service-price .currency { color: var(--gold); text-shadow: 0 1px 2px rgba(60, 18, 3, 0.30); }
 
-        /* 板块：沉静爱马仕橙实底 + 一发丝金线，杜绝背景杂字 */
+        /* 板块：爱马仕橙缎面光影 + 极细皮革压纹 + 中轴压线，杜绝背景杂字 */
         .services, .contact, .story-section {
-            background: linear-gradient(180deg, rgba(216, 92, 28, 0.96) 0%, rgba(190, 72, 18, 0.97) 100%);
+            position: relative; overflow: hidden;
+            background-color: #c75318;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 90% 58% at 10% 0%, rgba(255, 214, 152, 0.24) 0%, transparent 62%),
+                radial-gradient(ellipse 72% 62% at 92% 100%, rgba(108, 28, 4, 0.30) 0%, transparent 68%),
+                linear-gradient(158deg, rgba(222, 98, 32, 0.97) 0%, rgba(198, 74, 20, 0.975) 52%, rgba(168, 56, 13, 0.98) 100%);
+            background-size: 160px 160px, cover, cover, cover;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
             border-top: 1px solid var(--hairline);
             border-bottom: 1px solid var(--hairline);
         }
-        footer { background: rgba(54, 20, 6, 0.94); border-top: 1px solid var(--hairline); }
+        .services::before, .contact::before, .story-section::before {
+            content: ''; position: absolute; z-index: 1; top: 0; left: 50%;
+            width: 56px; height: 1px; transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            opacity: 0.85; pointer-events: none;
+        }
+        @media (min-width: 601px) {
+            .services::after, .contact::after {
+                content: ''; position: absolute; z-index: 1; inset: 2.2rem 2.6rem;
+                border-left: 1px solid rgba(255, 240, 212, 0.10);
+                border-right: 1px solid rgba(255, 240, 212, 0.10);
+                pointer-events: none;
+            }
+        }
+        footer {
+            background-color: rgba(54, 20, 6, 0.96);
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 80% 100% at 50% 0%, rgba(232, 207, 160, 0.10) 0%, transparent 70%);
+            border-top: 1px solid var(--hairline);
+        }
 
-        /* 卡片：轻透深棕 + 细金线 + 大留白 */
+        /* 卡片：轻透深棕缎面 + 1px 顶缘高光 + 发丝金线 + 大留白 */
         .service-card, .case-box, .contact-wechat-card {
-            background: rgba(40, 15, 5, 0.72);
+            background: linear-gradient(160deg, rgba(52, 20, 7, 0.74) 0%, rgba(30, 11, 3, 0.80) 100%);
             border: 1px solid var(--hairline);
             border-radius: 0;
-            box-shadow: none;
+            box-shadow: inset 0 1px 0 rgba(255, 244, 222, 0.12);
             backdrop-filter: blur(4px);
             padding: 2.4rem 1.9rem;
         }
         .service-card::before { display: none; }
         .service-card:hover, .contact-wechat-card:hover {
             transform: translateY(-3px);
-            background: rgba(48, 19, 6, 0.78);
+            background: linear-gradient(160deg, rgba(60, 23, 8, 0.80) 0%, rgba(36, 13, 4, 0.86) 100%);
             border-color: rgba(255, 240, 212, 0.55);
-            box-shadow: none;
+            box-shadow: inset 0 1px 0 rgba(255, 244, 222, 0.16);
         }
         .service-card.premium {
-            background: rgba(30, 11, 3, 0.80);
+            background: linear-gradient(160deg, rgba(40, 15, 5, 0.82) 0%, rgba(22, 8, 2, 0.86) 100%);
             border-color: rgba(232, 207, 160, 0.42);
         }
-        .service-card.premium:hover { background: rgba(48, 20, 7, 0.72); border-color: rgba(232, 207, 160, 0.72); }
+        .service-card.premium:hover { background: linear-gradient(160deg, rgba(52, 20, 7, 0.84) 0%, rgba(30, 11, 3, 0.88) 100%); border-color: rgba(232, 207, 160, 0.72); }
         .service-card.delisted { opacity: 0.42; filter: grayscale(0.9); pointer-events: none; }
 
         .service-icon {
